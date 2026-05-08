@@ -1,0 +1,21 @@
+const express = require('express');
+const router = express.Router();
+
+const {
+  getPosts,
+  getPostById,
+  getPostsByAuthor,
+  createPost,
+  updatePost,
+  deletePost
+} = require('../controllers/postController');
+
+// ============ RUTAS POSTS ============
+router.get('/', getPosts);
+router.get('/author/:authorId', getPostsByAuthor);
+router.get('/:id', getPostById);
+router.post('/', createPost);
+router.put('/:id', updatePost);
+router.delete('/:id', deletePost);
+
+module.exports = router;
